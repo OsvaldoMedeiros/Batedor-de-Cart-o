@@ -22,10 +22,10 @@ void setup(){
 	mfrc522.PCD_Init();		
 
 	delay(10);
-		fofoca("AT",500);	
-		fofoca("AT+CWMODE=1", 2000);
-		fofoca("AT+CWJAP=\"RAITEC - LATIN 2.4G\",\"Raitecos$2026\"",6000);
-		fofoca("AT+CIFSR",500);
+		comunica("AT",500);	
+		comunica("AT+CWMODE=1", 2000);
+		comunica("AT+CWJAP=\"RAITEC - LATIN 2.4G\",\"Raitecos$2026\"",6000);
+		comunica("AT+CIFSR",500);
 	delay(100);
 	
 	mfrc522.PCD_DumpVersionToSerial();	// Show details of PCD - MFRC522 Card Reader details
@@ -35,19 +35,19 @@ void setup(){
 
 void loop(){
 	while(getID()){
-		fofoca("AT+CIPMUX=0", 500);
-		fofoca("AT+CIPSTART=\"SSL\",\"script.google.com\",443", 6000);
+		comunica("AT+CIPMUX=0", 500);
+		comunica("AT+CIPSTART=\"SSL\",\"script.google.com\",443", 6000);
 		String req = "GET /macros/s/AKfycbwHtaXgvWzm4zedcDT7_uBdoLzOoBqWZ4ggLNGFFDYM0d3okHj2WMDc1e544Snp5vcN/exec?cartao=" + tagID + " HTTP/1.1\r\nHost: script.google.com\r\nConnection: close\r\n\r\n";
 		
-		fofoca("AT+CIPSEND=" + String(req.length()), 500);
-		fofoca(req, 6000);
+		comunica("AT+CIPSEND=" + String(req.length()), 500);
+		comunica(req, 6000);
 	
 	}
 
 }
 
 
-void fofoca(String comando, int espera){
+void comunica(String comando, int espera){
 	
 	Serial.println(comando);
 
@@ -55,6 +55,7 @@ void fofoca(String comando, int espera){
 	delay(espera);
 
 	Serial.println(espinha.readString());
+	delay(1000);
 }
 
 
@@ -82,6 +83,6 @@ boolean getID(){
 	}	
 	tagID.toUpperCase();
 	mfrc522.PICC_HaltA();
-	Serial.print("Cartão Lido" + tagID + "\n");
+	Serial.print("Cartão Lido " + tagID + "\n");
 	return true;
 }
